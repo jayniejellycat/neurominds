@@ -1,10 +1,10 @@
 import './Home.css';
 import About from './About';
-import headphones from './headphones.png';
-import brain from './brain.png';
-import head from './head.png';
-import mountains from './mountains.png';
-import soundstudio from './soundstudio.png';
+import headphones from './assets/neuromind-headphones.png';
+import brain from './assets/neuromind-brain.png';
+import head from './assets/head.png';
+import mountains from './assets/mountains.png';
+import soundstudio from './assets/soundstudio.png';
 
 const bars = [14, 26, 40, 58, 34, 70, 48, 82, 56, 90, 62, 76, 44, 64, 30, 50, 22, 36, 16];
 

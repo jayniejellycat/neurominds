@@ -32,18 +32,27 @@
   transition: transform 0.5s ease;
 }
 
-.art-headphones { right: 5%; top: 4%; height: 92%; width: auto; }
-.art-brain { right: 3%; bottom: 3%; height: 74%; width: auto; }
-
-.art-soundstudio {
-  right: 0;
-  bottom: 0;
-  width: 85%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
+/* Hero headphones */
+.art-headphones {
+  right: 4%;
+  top: 4%;
+  height: 92%;
+  width: auto;
 }
 
+/* Science brain: large, bleeding off the right edge, soft all around */
+.art-brain {
+  right: -2%;
+  bottom: 0;
+  height: 92%;
+  width: auto;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse at 62% 58%, #000 42%, transparent 80%);
+  mask-image: radial-gradient(ellipse at 62% 58%, #000 42%, transparent 80%);
+}
+
+/* Bottom cards: fade in from the left instead of a hard edge */
+.art-soundstudio,
 .art-mountains,
 .art-head {
   right: 0;
@@ -51,15 +60,20 @@
   height: 100%;
   object-fit: cover;
   object-position: right bottom;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%);
 }
 
+.art-soundstudio { width: 85%; object-position: right center; }
 .art-mountains { width: 55%; }
 .art-head { width: 48%; }
 
 .home-card:hover .art-brain,
 .home-card:hover .art-mountains,
-.home-card:hover .art-head { transform: scale(1.04); transform-origin: bottom right; }
-
+.home-card:hover .art-head {
+  transform: scale(1.04);
+  transform-origin: bottom right;
+}
 /* Hero */
 .home-hero { min-height: clamp(300px, 22vw, 580px); container-type: inline-size; }
 
@@ -222,9 +236,9 @@
 
 /* Smaller screens */
 @media (max-width: 1100px) {
-  .art-headphones, .home-wave { display: none; }
-  .home-hero-content { max-width: 100%; }
-  .home-science p { max-width: 100%; }
+  .home-wave { display: none; }
+  .art-headphones { right: -8%; opacity: 0.5; }
+  .home-hero-content { max-width: 70%; }
 }
 
 @media (max-width: 900px) {
@@ -234,4 +248,83 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-hero, .home-card, .art { animation: none; transition: none; }
+}
+/* Updated artwork for the two top cards */
+.home-hero,
+.home-science {
+  isolation: isolate;
+}
+
+.home-hero .art-headphones,
+.home-science .art-brain {
+  top: auto;
+  z-index: 0;
+  object-fit: contain;
+  opacity: 1;
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.home-hero .art-headphones {
+  right: 3%;
+  bottom: 4%;
+  width: 49%;
+  height: 92%;
+  object-position: right center;
+}
+
+/* The new headphones PNG already includes the softer waveform. */
+.home-hero .home-wave {
+  display: none;
+}
+
+.home-science .art-brain {
+  right: 1.5%;
+  bottom: 1%;
+  width: 71%;
+  height: 86%;
+  object-position: right bottom;
+}
+
+.home-science p {
+  max-width: min(56%, 29ch);
+}
+
+.home-science-top {
+  flex-wrap: wrap;
+  row-gap: 0.35rem;
+}
+
+@media (max-width: 600px) {
+  .home-hero-content {
+    box-sizing: border-box;
+    height: auto;
+    max-width: none;
+    padding-bottom: clamp(9.5rem, 42cqw, 14rem);
+  }
+
+  .home-hero .art-headphones {
+    right: 5%;
+    bottom: 3%;
+    width: 82%;
+    height: clamp(8.5rem, 40cqw, 13rem);
+    object-position: right bottom;
+  }
+
+  .home-science .art-brain {
+    width: 63%;
+    height: 68%;
+    opacity: 0.72;
+  }
+
+  .home-science p {
+    max-width: min(72%, 29ch);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-science:hover .art-brain {
+    transform: none;
+  }
 }
